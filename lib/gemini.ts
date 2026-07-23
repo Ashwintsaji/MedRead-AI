@@ -137,7 +137,8 @@ export async function analyzePrescriptionImage(
   imageBase64: string,
   mimeType: string,
   allergies?: string,
-  otherMedications?: string
+  otherMedications?: string,
+  modelName: string = "gemini-3.6-flash"
 ): Promise<GeminiCallResult | GeminiCallError> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -151,7 +152,7 @@ export async function analyzePrescriptionImage(
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: MODEL_NAME,
+    model: modelName,
     generationConfig: {
       responseMimeType: "application/json",
       responseSchema,
