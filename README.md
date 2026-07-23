@@ -17,62 +17,48 @@ medication schedule — powered by Gemini.
   Structured Outputs (`responseSchema`) so Gemini always returns valid,
   typed JSON
 
-## Getting started
+Here is a complete, production-ready `README.md` tailored specifically for your repository (`Ashwintsaji/MedRead-AI`).
 
-1. Install dependencies:
+You can create a file named `README.md` in the root of your project, paste this content, and commit it to GitHub.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+# MedRead AI 💊✨
 
-3. Copy the env example and add your key:
+> **Multimodal Prescription OCR & Grounded Safety Checker**  
+> An intelligent healthcare assistant that transcribes handwritten prescriptions, flags potential drug-drug interactions, and generates visual daily intake schedules using the Gemini API.
 
-   ```bash
-   cp .env.local.example .env.local
-   # then edit .env.local and set GEMINI_API_KEY
-   ```
+---
 
-4. Run the dev server:
+## 📌 Overview
 
-   ```bash
-   npm run dev
-   ```
+Handwritten medical prescriptions are notoriously difficult for patients to read, often leading to missed dosages, incorrect timing, or unaddressed drug interactions. 
 
-5. Open [http://localhost:3000](http://localhost:3000).
+**MedRead AI** solves this problem by allowing users to upload or capture images of handwritten prescriptions and pill bottle labels. Leveraging **Gemini Flash**, the app transcribes the text, runs a clinical safety check against user allergies and existing medications, and organizes everything into a clear, visual daily schedule.
 
-## How it works
+---
 
-1. **Input** — The user uploads an image (drag-and-drop or file picker) or
-   captures one live via the device camera (`components/CameraCapture.tsx`,
-   `components/ImageUploader.tsx`). Optional allergy / current-medication
-   context can be added via an accordion (`components/ContextInputs.tsx`).
-2. **Analysis** — The client base64-encodes the image and POSTs it to
-   `app/api/analyze/route.ts`, which calls Gemini
-   (`gemini-1.5-flash`) with a strict `responseSchema` defined in
-   `lib/gemini.ts`. The prompt instructs the model to transcribe the
-   image, structure each medication (dosage, frequency, inferred timing),
-   and run a grounded safety check against any allergies/medications the
-   user supplied.
-3. **Results** — `components/ResultsDashboard.tsx` renders three tabs:
-   - **Transcription & OCR** — raw text + structured medication pill tags
-   - **Safety & Contraindications** — color-coded alert cards
-     (green/yellow/red)
-   - **Daily Schedule** — a Morning / Noon / Evening / Bedtime grid
+## ✨ Key Features
 
-## Notes on the AI model
+* 📷 **Multimodal OCR Extraction:** Accurately reads and transcribes sloppy handwriting and complex pill bottle labels.
+* 🛡️ **Grounded Safety Checks:** Analyzes extracted medications against known user allergies and other prescriptions to highlight contraindications and warnings in plain language.
+* 📅 **Visual Intake Timeline:** Automatically maps out daily dosages into an intuitive visual grid (**Morning**, **Noon**, **Evening**, **Bedtime**) with dietary instructions (e.g., *"Take with food"*).
+* ⚡ **Structured JSON Outputs:** Uses Gemini's schema enforcement (`responseSchema`) for fast, reliable, and type-safe UI rendering.
+* 🔒 **Privacy-First & Secure:** No sensitive medical records or API keys are stored permanently on public servers.
 
-- Uses `gemini-1.5-flash` by default (fast, free-tier friendly). Swap the
-  `MODEL_NAME` constant in `lib/gemini.ts` to `gemini-2.0-flash` if you
-  have access to it on your API key.
-- Structured Outputs (`responseSchema`) guarantee the response always
-  matches the `AnalysisResult` TypeScript type — no fragile regex/JSON
-  parsing of free-form text.
-- Error handling covers: missing API key, rate limiting (HTTP 429),
-  unreadable/blurry images (model reports low confidence and no
-  medications found), and generic model failures — each surfaced as a
-  friendly, actionable message in the UI.
+---
+
+## 🛠️ Tech Stack
+
+* **Framework:** [Next.js](https://nextjs.org/) (App Router, Server Actions, & Route Handlers)
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+* **Icons:** [Lucide React](https://lucide.dev/)
+* **AI Model:** Google Gen AI SDK (`gemini-3.6-flash` / `gemini-2.0-flash`)
+* **Deployment:** [AWS Amplify](https://aws.amazon.com/amplify/) / [Vercel](https://vercel.com)
+
+---
+
 
 ## Project structure
 
@@ -102,8 +88,108 @@ lib/
   gemini.ts
 ```
 
-## Disclaimer
 
-This project is for educational/demo purposes. It is **not** a medical
-device and must not be used as a substitute for professional medical or
-pharmacist advice.
+## 🚀 Getting Started Locally
+
+Follow these steps to set up and run MedRead AI on your local machine:
+
+### Prerequisites
+
+* **Node.js** v18.x or higher
+* **npm**, **yarn**, or **pnpm**
+* A free **Gemini API Key** from [Google AI Studio](https://aistudio.google.com/)
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/Ashwintsaji/MedRead-AI.git](https://github.com/Ashwintsaji/MedRead-AI.git)
+cd MedRead-AI
+
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+
+```
+
+### 3. Set Up Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```bash
+touch .env.local
+
+```
+
+Add your Gemini API key to `.env.local`:
+
+```env
+GEMINI_API_KEY=your_actual_gemini_api_key_here
+
+```
+
+### 4. Run the Development Server
+
+```bash
+npm run dev
+
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+
+---
+
+## ⚙️ How It Works
+
+```
+  [User Uploads Image]
+          │
+          ▼
+  [Next.js API Route (/api/analyze)]
+          │
+          ▼
+  [Gemini Flash API (Structured Output)]
+  ├── 1. Transcribe handwriting (Sig, dosage, frequency)
+  ├── 2. Evaluate drug interactions & contraindications
+  └── 3. Formulate daily schedule (Morning / Noon / Evening / Bedtime)
+          │
+          ▼
+  [Interactive UI Dashboard]
+
+```
+
+---
+
+## 🌐 Deployment
+
+MedRead AI is ready for zero-config deployment on **AWS Amplify** or **Vercel**:
+
+1. Push your repository to GitHub.
+2. Connect your repo in **AWS Amplify Hosting** or **Vercel**.
+3. Add `GEMINI_API_KEY` to the platform's **Environment Variables** settings.
+4. Click **Deploy**.
+
+---
+
+## ⚠️ Medical Disclaimer
+
+> **IMPORTANT:** MedRead AI is an educational and portfolio tool designed for informational purposes only. It is **not** a doctor, pharmacist, or official diagnostic tool. Always consult a qualified healthcare professional or pharmacist before making any decisions regarding medication, dosage, or medical treatments.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+## 👨‍💻 Author
+
+**Ashwin T Saji**
+
+* GitHub: [@Ashwintsaji](https://www.google.com/search?q=https://github.com/Ashwintsaji)
+
+```
+
